@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Record {
+  id       Int      @id @default(autoincrement())
+  account  String
+  name     String
+  whatsapp String
+  date     DateTime @default(now())  // ✅ default value
+  status   String   @default("pending")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  username  String  @unique
+  password  String
+  whatsapp  String
+  createdAt DateTime @default(now())
+}
+
+model OTPStore {
+  id       Int    @id @default(autoincrement())
+  username String
+  otp      String
+  createdAt DateTime @default(now())
+}
